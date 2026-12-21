@@ -21,5 +21,16 @@ namespace BookApi
             return Ok(_book);
         }
 
+        [HttpGet("{id}")]
+        public ActionResult<Book> Getbook(int id)
+        {
+            var book = _book.FirstOrDefault(b => b.Id == id);
+            if (book == null)
+            {
+                return NotFound();
+            }
+            return Ok(book);
+        }
+
     }
 }
